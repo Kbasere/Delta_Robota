@@ -2596,7 +2596,18 @@ function setLanguage(lang) {
     const body = document.body;
     const btnEu = document.getElementById('btn-eu');
     const btnEs = document.getElementById('btn-es');
-    const btnEn = document.getElementById('btn-en'); // 1. Capturamos el nuevo botón de inglés
+    const btnEn = document.getElementById('btn-en'); 
+
+    // --- SOLUCIÓN AL AUDIO FANTASMA ---
+    // Buscamos todos los iframes de video en la página
+    const videos = document.querySelectorAll('.iframe-video');
+    videos.forEach(video => {
+        const srcActual = video.src;
+        // Vaciamos el src y lo restauramos al instante para pausar el video en seco
+        video.src = '';
+        video.src = srcActual;
+    });
+    // ----------------------------------
 
     // Buenas prácticas de Accesibilidad: Actualiza el atributo 'lang' del <html> dinámicamente
     document.documentElement.lang = lang;
@@ -2614,7 +2625,7 @@ function setLanguage(lang) {
         body.classList.add('is-es');
         btnEs.setAttribute('aria-pressed', 'true');
     } else if (lang === 'en') {
-        body.classList.add('is-en'); // Aplica la clase del paso 3 de CSS
+        body.classList.add('is-en'); 
         btnEn.setAttribute('aria-pressed', 'true');
     } else {
         // Si no es 'es' ni 'en', por defecto es Euskera ('eu')
