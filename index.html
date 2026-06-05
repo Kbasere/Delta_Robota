@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Robot Delta Siemens - Tutorial Osoa</title>
 
-    <style>
+   <style>
         /* ESTILO INDUSTRIAL Y SOBRIO ORIGINAL */
         body {
             background-color: #1a1c20;
@@ -184,12 +184,16 @@
         body.is-es div.lang-es, body.is-es p.lang-es, body.is-es section.lang-es, body.is-es ul.lang-es { display: block !important; }
         body.is-es span.lang-es, body.is-es strong.lang-es, body.is-es a.lang-es { display: inline !important; }
         body.is-es table.lang-es { display: table !important; }
+        /* CORRECCIÓN: Permitir que los iframe de YouTube en español sean visibles */
+        body.is-es iframe.lang-es { display: block !important; }
 
         /* 3. Cuando se activa el INGLÉS (body.is-en) */
         body.is-en .lang-eu { display: none !important; }
         body.is-en div.lang-en, body.is-en p.lang-en, body.is-en section.lang-en, body.is-en ul.lang-en { display: block !important; }
         body.is-en span.lang-en, body.is-en strong.lang-en, body.is-en a.lang-en { display: inline !important; }
         body.is-en table.lang-en { display: table !important; }
+        /* CORRECCIÓN: Permitir que los iframe de YouTube en inglés sean visibles */
+        body.is-en iframe.lang-en { display: block !important; }
 
         /* Estilo del menú semántico de navegación */
         .lang-nav {
@@ -201,66 +205,74 @@
         }
         .btn-lang[aria-pressed="true"] { background-color: #00a0d2; color: white; border-color: #00a0d2; }
 		
-		/* Contenedor para controlar el tamaño del iframe */
-.iframe-wrapper {
-    width: 100%;       /* Puedes cambiar esto a, por ejemplo, 80% */
-    max-width: 1000px; /* Límite máximo de ancho */
-    margin: 0 auto;    /* Centra el iframe si el ancho es menor al 100% */
-}
+        /* Contenedor para controlar el tamaño del iframe */
+        .iframe-wrapper {
+            width: 100%;       /* Puedes cambiar esto a, por ejemplo, 80% */
+            max-width: 1000px; /* Límite máximo de ancho */
+            margin: 0 auto;    /* Centra el iframe si el ancho es menor al 100% */
+        }
 
-/* Ajuste para pantallas pequeñas */
-@media (max-width: 768px) {
-    iframe {
-        height: 350px; /* Reducimos la altura en móviles */
-    }
-}
-	.iframe-focus {
-    width: 100%;
-    height: 400px;
-    transition: all 0.5s ease;
-}
+        /* Ajuste para pantallas pequeñas */
+        @media (max-width: 768px) {
+            iframe {
+                height: 350px; /* Reducimos la altura en móviles */
+            }
+        }
 
-/* Cuando el usuario hace clic o pulsa en el iframe */
-.iframe-focus:focus {
-    height: 800px; /* Se expande mucho más */
-    outline: none;
-    border: 3px solid #00a0d2;
-}	
-	/* --- ESTILOS SIMULADOR MODELO B (ENFOQUE POR CLIC) --- */
-.simulador-container {
-    margin: 40px 0;
-    text-align: center;
-}
+        .iframe-focus {
+            width: 100%;
+            height: 400px;
+            transition: all 0.5s ease;
+        }
 
-.iframe-360 {
-    width: 100%;
-    max-width: 600px;
-    height: 400px; /* Altura inicial compacta */
-    border: 2px solid #3e444d;
-    border-radius: 12px;
-    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    outline: none; /* Quitamos el borde por defecto del navegador */
-}
+        /* Cuando el usuario hace clic o pulsa en el iframe */
+        .iframe-focus:focus {
+            height: 800px; /* Se expande mucho más */
+            outline: none;
+            border: 3px solid #00a0d2;
+        }	
 
-/* Al hacer clic o ganar el foco, el simulador se expande */
-.iframe-360:focus {
-    height: 750px; /* Nueva altura expandida */
-    border-color: #00a0d2;
-    box-shadow: 0 0 30px rgba(0, 160, 210, 0.4);
-    transform: scale(1.01); /* Un ligero aumento para resaltar */
-}
+        /* --- ESTILOS SIMULADOR MODELO B (ENFOQUE POR CLIC) --- */
+        .simulador-container {
+            margin: 40px 0;
+            text-align: center;
+        }
 
-/* Indicador visual para el usuario */
-.instruccion-sim {
-    font-size: 0.85em;
-    color: #00a0d2;
-    margin-bottom: 10px;
-    font-style: italic;
-}	
-		
-		
-    </style>
+        .iframe-360 {
+            width: 100%;
+            max-width: 600px;
+            height: 400px; /* Altura inicial compacta */
+            border: 2px solid #3e444d;
+            border-radius: 12px;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            outline: none; /* Quitamos el borde por defecto del navegador */
+        }
+
+        /* Al hacer clic o ganar el foco, el simulador se expande */
+        .iframe-360:focus {
+            height: 750px; /* Nueva altura expandida */
+            border-color: #00a0d2;
+            box-shadow: 0 0 30px rgba(0, 160, 210, 0.4);
+            transform: scale(1.01); /* Un ligero aumento para resaltar */
+        }
+
+        /* Indicador visual para el usuario */
+        .instruccion-sim {
+            font-size: 0.85em;
+            color: #00a0d2;
+            margin-bottom: 10px;
+            font-style: italic;
+        }	
+        
+        /* Ajuste estético específico para tus nuevos iframes de vídeo con clases lang-xx */
+        .iframe-video {
+            width: 70%;
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            border: none;
+        }
+</style>
 </head>
 <body>
 
@@ -759,32 +771,29 @@
     
     <iframe 
         class="iframe-video lang-eu"
-        src="https://www.youtube.com/embed/MYRHv8CqdhM?hl=eu"
+        src="https://www.youtube.com/embed/MYRHv8CqdhM?hl=eu&cc_load_policy=0"
         title="Maketaren Jarraibideak" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
         allowfullscreen 
-        loading="lazy"
-        style="width: 70%; aspect-ratio: 16/9; border-radius: 8px; border: none;">
+        loading="lazy">
     </iframe>
 
     <iframe 
         class="iframe-video lang-es"
-        src="https://www.youtube.com/embed/MYRHv8CqdhM?cc_load_policy=1&hl=es&cc_lang_pref=es"
+        src="https://www.youtube.com/embed/MYRHv8CqdhM?playlist=MYRHv8CqdhM&cc_load_policy=1&hl=es&cc_lang_pref=es"
         title="Instrucciones de la Maqueta" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
         allowfullscreen 
-        loading="lazy"
-        style="width: 70%; aspect-ratio: 16/9; border-radius: 8px; border: none;">
+        loading="lazy">
     </iframe>
 
     <iframe 
         class="iframe-video lang-en"
-        src="https://www.youtube.com/embed/MYRHv8CqdhM?cc_load_policy=1&hl=en&cc_lang_pref=en"
+        src="https://www.youtube.com/embed/MYRHv8CqdhM?playlist=MYRHv8CqdhM&cc_load_policy=1&hl=en&cc_lang_pref=en"
         title="Mock-up Instructions" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
         allowfullscreen 
-        loading="lazy"
-        style="width: 70%; aspect-ratio: 16/9; border-radius: 8px; border: none;">
+        loading="lazy">
     </iframe>
 
 </figure>
